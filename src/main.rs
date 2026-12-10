@@ -7,7 +7,7 @@ use std::vec;
 use tokio::fs;
 type Erp<'a> = Pin<Box<dyn Future<Output = Result<Value>> + Send + 'a>>;
 
-async fn read_gitignore<'a>(path: &'a Path) -> Vec<String> {
+async fn read_gitignore(path: & Path) -> Vec<String> {
     let mut results: Vec<String> = vec![];
     match fs::try_exists(path.join(".gitignore")).await {
         Ok(v) => {
@@ -32,7 +32,7 @@ async fn read_gitignore<'a>(path: &'a Path) -> Vec<String> {
         let ignored_path: &Path = &path.join(line);
         if line.starts_with("/") {
             let cleaned = line.replacen("/", "", 1);
-            results.push(String::from(cleaned));
+            results.push(cleaned);
         }
         if ignored_path.is_dir() {
             results.push(String::from(line));
